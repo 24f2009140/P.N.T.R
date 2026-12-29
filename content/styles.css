@@ -1,0 +1,259 @@
+/* PNTR Injected Controls & Compact Panel Styles
+   Monochrome, thin borders, compact spacing. Red ONLY for active CSV removal indicator. */
+
+.pntr-anchor-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  vertical-align: middle;
+  flex-shrink: 0;
+  z-index: 20;
+  font-family: var(--pntr-font);
+}
+
+.pntr-trigger-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--pntr-border);
+  border-radius: var(--pntr-radius);
+  background: var(--pntr-bg);
+  color: var(--pntr-text-muted);
+  cursor: pointer;
+  line-height: 1;
+  transition: background-color 0.1s ease, border-color 0.1s ease, color 0.1s ease;
+}
+
+.pntr-trigger-btn:hover {
+  background: var(--pntr-bg-hover);
+  color: var(--pntr-text);
+  border-color: var(--pntr-border-strong);
+}
+
+.pntr-trigger-btn.pntr-active {
+  background: var(--pntr-danger);
+  border-color: var(--pntr-danger);
+  color: var(--pntr-danger-fg);
+}
+
+.pntr-trigger-btn.pntr-active:hover {
+  background: var(--pntr-danger-hover);
+  border-color: var(--pntr-danger-hover);
+}
+
+.pntr-remove-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid var(--pntr-bg);
+  background: var(--pntr-text);
+  color: var(--pntr-bg);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.pntr-remove-badge:hover {
+  background: var(--pntr-danger-hover);
+  color: #ffffff;
+}
+
+.pntr-panel {
+  position: fixed;
+  z-index: 2147483640;
+  width: 300px;
+  max-height: 460px;
+  overflow-y: auto;
+  background: var(--pntr-bg);
+  color: var(--pntr-text);
+  border: 1px solid var(--pntr-border);
+  border-radius: var(--pntr-radius);
+  box-shadow: var(--pntr-shadow);
+  font-family: var(--pntr-font);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.pntr-panel * {
+  box-sizing: border-box;
+}
+
+.pntr-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--pntr-border);
+  background: var(--pntr-bg-subtle);
+}
+
+.pntr-brand {
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.pntr-panel-body {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pntr-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.pntr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border: 1px solid var(--pntr-border);
+  border-radius: var(--pntr-radius-sm);
+  background: var(--pntr-bg);
+  color: var(--pntr-text);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.pntr-btn:hover:not(:disabled) {
+  background: var(--pntr-bg-hover);
+  border-color: var(--pntr-border-strong);
+}
+
+.pntr-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pntr-btn-primary {
+  background: var(--pntr-accent);
+  color: var(--pntr-accent-fg);
+  border-color: var(--pntr-accent);
+}
+
+.pntr-btn-primary:hover:not(:disabled) {
+  opacity: 0.9;
+  background: var(--pntr-accent);
+}
+
+.pntr-btn-danger {
+  background: var(--pntr-danger);
+  color: var(--pntr-danger-fg);
+  border-color: var(--pntr-danger);
+}
+
+.pntr-btn-danger:hover:not(:disabled) {
+  background: var(--pntr-danger-hover);
+}
+
+.pntr-icon-btn {
+  background: transparent;
+  border: none;
+  color: var(--pntr-text-muted);
+  cursor: pointer;
+  padding: 2px 4px;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.pntr-icon-btn:hover {
+  color: var(--pntr-text);
+}
+
+.pntr-muted {
+  color: var(--pntr-text-muted);
+  font-size: 11px;
+}
+
+.pntr-mono {
+  font-family: var(--pntr-mono);
+  font-size: 11px;
+}
+
+.pntr-divider {
+  border: 0;
+  border-top: 1px solid var(--pntr-border);
+  margin: 2px 0;
+}
+
+.pntr-contact-box {
+  padding: 7px 8px;
+  background: var(--pntr-bg-subtle);
+  border: 1px solid var(--pntr-border);
+  border-radius: var(--pntr-radius-sm);
+}
+
+.pntr-contact-email {
+  font-family: var(--pntr-mono);
+  font-size: 11px;
+  word-break: break-all;
+  font-weight: 500;
+}
+
+.pntr-select,
+.pntr-textarea {
+  width: 100%;
+  border: 1px solid var(--pntr-border);
+  border-radius: var(--pntr-radius-sm);
+  background: var(--pntr-bg);
+  color: var(--pntr-text);
+  font-family: inherit;
+  font-size: 11px;
+  padding: 5px 6px;
+}
+
+.pntr-textarea {
+  min-height: 60px;
+  resize: vertical;
+}
+
+.pntr-preview-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10px;
+}
+
+.pntr-preview-table th,
+.pntr-preview-table td {
+  border: 1px solid var(--pntr-border);
+  padding: 3px 4px;
+  text-align: left;
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pntr-preview-table th {
+  background: var(--pntr-bg-subtle);
+  font-weight: 600;
+}
+
+.pntr-notice {
+  padding: 6px 8px;
+  border: 1px solid var(--pntr-border-strong);
+  border-radius: var(--pntr-radius-sm);
+  background: var(--pntr-bg-subtle);
+  font-size: 11px;
+}

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>PNTR</title>
+    <link rel="stylesheet" href="../styles/tokens.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div>
+        <div class="brand">PNTR</div>
+        <div class="tagline">Point. Compose. Send. Next.</div>
+      </div>
+      <div class="tabs">
+        <button class="tab active" data-tab="queue">Queue</button>
+        <button class="tab" data-tab="lists">Lists</button>
+        <button class="tab" data-tab="history">History</button>
+      </div>
+    </header>
+
+    <main id="app" class="main"></main>
+
+    <footer class="footer">
+      <button id="clear-all" class="link-btn">Clear local data</button>
+      <span class="muted">Local only</span>
+    </footer>
+
+    <script src="../core/csv-parser.js"></script>
+    <script src="../core/storage-bridge.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

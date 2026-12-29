@@ -1,0 +1,70 @@
+{
+  "manifest_version": 3,
+  "name": "PNTR",
+  "version": "0.1.0",
+  "description": "Progressive Networking & Tracking Runner — Point. Compose. Send. Next. Send personalised emails one contact at a time.",
+  "permissions": [],
+  "host_permissions": [
+    "https://mail.google.com/*",
+    "https://mail.proton.me/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "PNTR",
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "48": "assets/icon48.png",
+      "128": "assets/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "assets/icon16.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "css": ["styles/tokens.css", "content/styles.css"],
+      "js": [
+        "core/csv-parser.js",
+        "core/contact-manager.js",
+        "core/notes-manager.js",
+        "core/queue-manager.js",
+        "core/send-detection.js",
+        "core/storage-bridge.js",
+        "adapters/adapter-interface.js",
+        "adapters/gmail/gmail-adapter.js",
+        "content/ui-panel.js",
+        "content/bootstrap.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://mail.proton.me/*"],
+      "css": ["styles/tokens.css", "content/styles.css"],
+      "js": [
+        "core/csv-parser.js",
+        "core/contact-manager.js",
+        "core/notes-manager.js",
+        "core/queue-manager.js",
+        "core/send-detection.js",
+        "core/storage-bridge.js",
+        "adapters/adapter-interface.js",
+        "adapters/proton/proton-adapter.js",
+        "content/ui-panel.js",
+        "content/bootstrap.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["assets/*.png"],
+      "matches": ["https://mail.google.com/*", "https://mail.proton.me/*"]
+    }
+  ]
+}
